@@ -50,3 +50,6 @@ initial_height = get_valid_float(
     "Invalid input. Height cannot be negative.",
     min_val=0
 )
+
+initial_vertical_velocity = initial_velocity * math.sin(math.radians(launch_angle))
+initial_horizontal_velocity = initial_velocity * math.cos(math.radians(launch_angle))
