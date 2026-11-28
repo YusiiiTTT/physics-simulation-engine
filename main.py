@@ -53,3 +53,14 @@ initial_height = get_valid_float(
 
 initial_vertical_velocity = initial_velocity * math.sin(math.radians(launch_angle))
 initial_horizontal_velocity = initial_velocity * math.cos(math.radians(launch_angle))
+
+print(initial_vertical_velocity)
+print(initial_horizontal_velocity)
+
+total_flight_time = (initial_vertical_velocity + math.sqrt(initial_vertical_velocity**2 + 2 *gravitational_acceleration*initial_height)) / gravitational_acceleration
+maximum_height = initial_height + (initial_vertical_velocity**2 / (2*gravitational_acceleration))
+horizontal_range = initial_horizontal_velocity * total_flight_time
+
+print(total_flight_time)
+print(maximum_height)
+print(horizontal_range)
