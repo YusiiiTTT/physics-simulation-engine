@@ -54,17 +54,31 @@ initial_height = get_valid_float(
 initial_vertical_velocity = initial_velocity * math.sin(math.radians(launch_angle))
 initial_horizontal_velocity = initial_velocity * math.cos(math.radians(launch_angle))
 
-print(initial_vertical_velocity)
-print(initial_horizontal_velocity)
+print("Initial vertical velocity:", initial_vertical_velocity)
+print("Initial horizontal velocity:", initial_horizontal_velocity)
 
 flight_time = (initial_vertical_velocity + math.sqrt(initial_vertical_velocity**2 + 2 *gravitational_acceleration*initial_height)) / gravitational_acceleration
 max_height = initial_height + (initial_vertical_velocity**2 / (2*gravitational_acceleration))
+max_height_time = initial_vertical_velocity / gravitational_acceleration
+max_height_x = initial_horizontal_velocity * max_height_time
 horizontal_range = initial_horizontal_velocity * flight_time
 
-print(flight_time)
-print(max_height)
-print(horizontal_range)
+print("Flight time:", flight_time)
+print("Max height:", max_height)
+print("Horizontal range:", horizontal_range)
 
 time_values = np.linspace(0, flight_time, 500)
 x_positions = initial_horizontal_velocity * time_values
 y_positions = initial_height + initial_vertical_velocity*time_values - (gravitational_acceleration*(time_values**2))/2
+
+plt.plot(x_positions, y_positions, label = "trajectory")
+plt.plot(0, initial_height, marker = "o", label = "Launch position")
+plt.plot(max_height_x, max_height, marker = "o", label = "Maximum height")
+plt.plot(horizontal_range, 0, marker = "o", label = "Landing position")
+plt.title("Projectile Trajectory")
+plt.xlabel("Horizontal position (m)")
+plt.ylabel("Vertical position (m)")
+plt.grid(True)
+plt.axis("equal")
+plt.legend()
+plt.show()
