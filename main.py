@@ -1,16 +1,55 @@
-# This is a sample Python script.
+import math
+import numpy as np
+import matplotlib.pyplot as plt
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+def get_valid_float(prompt, error_msg, min_val=None, max_val=None,
+                    exclude_min=False, exclude_max=False):
+    while True:
+        try:
+            value = float(input(prompt))
+            if min_val is not None:
+                if exclude_min and value <= min_val:
+                    print(error_msg)
+                    continue
+                elif value < min_val:
+                    print(error_msg)
+                    continue
+            if max_val is not None:
+                if exclude_max and value >= max_val:
+                    print(error_msg)
+                    continue
+                elif value > max_val:
+                    print(error_msg)
+                    continue
+            return value
+        except ValueError:
+            print("Invalid input. Please enter a valid value.")
 
+initial_velocity = get_valid_float(
+    "Enter initial velocity (m/s): ",
+    "Invalid input. Initial velocity cannot be negative.",
+    min_val=0,
+)
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+launch_angle = get_valid_float(
+    "Enter launch angle (degrees): ",
+    "Invalid input. Launch angle must be between 0 and 90.",
+    min_val=0,
+    max_val=90
+)
 
+gravitational_acceleration = get_valid_float(
+    "Enter gravitational acceleration (m/s^2): ",
+    "Invalid input. Gravitational acceleration must be greater than zero.",
+    min_val=0,
+    exclude_min=True
+)
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+initial_height = get_valid_float(
+    "Enter initial launch height (m): ",
+    "Invalid input. Height cannot be negative.",
+    min_val=0
+)
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+initial_vertical_velocity = initial_velocity * math.sin(math.radians(launch_angle))
+initial_horizontal_velocity = initial_velocity * math.cos(math.radians(launch_angle))
