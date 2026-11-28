@@ -57,10 +57,14 @@ initial_horizontal_velocity = initial_velocity * math.cos(math.radians(launch_an
 print(initial_vertical_velocity)
 print(initial_horizontal_velocity)
 
-total_flight_time = (initial_vertical_velocity + math.sqrt(initial_vertical_velocity**2 + 2 *gravitational_acceleration*initial_height)) / gravitational_acceleration
-maximum_height = initial_height + (initial_vertical_velocity**2 / (2*gravitational_acceleration))
-horizontal_range = initial_horizontal_velocity * total_flight_time
+flight_time = (initial_vertical_velocity + math.sqrt(initial_vertical_velocity**2 + 2 *gravitational_acceleration*initial_height)) / gravitational_acceleration
+max_height = initial_height + (initial_vertical_velocity**2 / (2*gravitational_acceleration))
+horizontal_range = initial_horizontal_velocity * flight_time
 
-print(total_flight_time)
-print(maximum_height)
+print(flight_time)
+print(max_height)
 print(horizontal_range)
+
+time_values = np.linspace(0, flight_time, 500)
+x_positions = initial_horizontal_velocity * time_values
+y_positions = initial_height + initial_vertical_velocity*time_values - (gravitational_acceleration*(time_values**2))/2
